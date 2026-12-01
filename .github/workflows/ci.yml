@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build e testes (${{ matrix.servico }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        servico: [pedidos-monolito, otimizacao-rotas]
+    defaults:
+      run:
+        working-directory: codigo/${{ matrix.servico }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Compilar, testar e empacotar (unitários, integração e arquitetura)
+        run: mvn -B verify
+      - name: Publicar relatórios de teste
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-${{ matrix.servico }}
+          path: codigo/${{ matrix.servico }}/target/*-reports/
+      - name: Construir imagem de contêiner
+        run: docker build -t rionegro/${{ matrix.servico }}:${{ github.sha }} .
