@@ -6,8 +6,9 @@ Obra técnica voltada à formação de desenvolvedores Java para o mercado profi
 
 ## Conteúdo
 
-- [Apostila em PDF (A4, 143 páginas)](Apostila%20de%20Programacao%20Orientada%20a%20Objetos%20com%20Java%2025.pdf)
-- [`codigo/`](codigo): projeto integrador e exemplos dos capítulos
+- [Apostila em PDF (A4, 144 páginas, com capa e contracapa)](Apostila%20de%20Programacao%20Orientada%20a%20Objetos%20com%20Java%2025.pdf)
+- [Pacote do código-fonte (ZIP)](Codigo%20-%20Programacao%20Orientada%20a%20Objetos%20com%20Java%2025.zip): exemplos e projeto integrador, com o índice que relaciona as 56 listagens do livro aos arquivos
+- [`codigo/`](codigo): o mesmo código, navegável diretamente no GitHub
 
 | Parte | Tema |
 |---|---|
