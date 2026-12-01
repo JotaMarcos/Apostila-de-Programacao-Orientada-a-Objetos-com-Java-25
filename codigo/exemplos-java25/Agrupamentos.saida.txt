@@ -1,0 +1,4 @@
+Faturamento por bairro: {Adrianopolis=115.60, Centro=353.00, Flores=128.40}
+Lote: [ACAI-POLPA-1KG, FARINHA-UARINI-1KG]
+Lote: [CASTANHA-500G, ACAI-POLPA-1KG]
+Lote: [ACAI-POLPA-1KG]

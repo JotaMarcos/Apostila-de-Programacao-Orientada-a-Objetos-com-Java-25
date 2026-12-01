@@ -1,0 +1,11 @@
+{
+  "pedidoId": "db280cc3-7f97-421d-9855-c78c30318ae6",
+  "cnpjCliente": "04567890000155",
+  "bairro": "Distrito Industrial",
+  "latitude": -3.115,
+  "longitude": -59.98,
+  "volumes": 30,
+  "valorTotal": 597.00,
+  "confirmadoEm": "2026-12-01T04:23:46.954959328Z",
+  "campoFuturo": "ignorado pelo leitor tolerante"
+}

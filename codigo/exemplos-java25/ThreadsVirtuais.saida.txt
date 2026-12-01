@@ -1,0 +1,2 @@
+plataforma (pool de 200)    5048 ms
+virtuais (uma por tarefa)    177 ms

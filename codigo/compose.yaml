@@ -1,0 +1,50 @@
+name: rionegro
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: rionegro
+      POSTGRES_USER: rionegro
+      POSTGRES_PASSWORD: rionegro
+    ports: ["5432:5432"]
+    volumes:
+      - ./infra/postgres:/docker-entrypoint-initdb.d:ro
+      - dados-postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rionegro"]
+      interval: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    ports: ["5672:5672", "15672:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      retries: 10
+
+  pedidos:
+    build: ./pedidos-monolito
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/rionegro
+      RABBIT_HOST: rabbitmq
+      JWT_SEGREDO: ${JWT_SEGREDO:-segredo-de-desenvolvimento-com-32-caracteres-ou-mais}
+    ports: ["8080:8080"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+
+  otimizacao:
+    build: ./otimizacao-rotas
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/otimizacao
+      RABBIT_HOST: rabbitmq
+    ports: ["8081:8081"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+      pedidos: {condition: service_healthy}
+
+volumes:
+  dados-postgres:
